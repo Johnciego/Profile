@@ -6,7 +6,7 @@ function answer() {
     const question = document.getElementById("question").value;
     let message = "";
     if (question === "趣味は？") {
-        message = "ゲームと散歩です。";
+        message = "音楽を聴くことです。";
     } else {
         message = "その質問には、まだ答えられません。";
     }
