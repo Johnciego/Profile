@@ -1,6 +1,6 @@
 const hobbywords = ["趣味","好きなこと","休みの日", "はまっている"];
 const foodWords = ["食べ物", "ごはん"];
-const hometownWords = ["出身", "どこから"]
+const hometownWords = ["出身", "どこから"];
 
 // for (const word of hobbywords) {
 //     console.log(word);
@@ -23,6 +23,8 @@ function hasWord(question, words) {
 }
 function answer() {
     const question = document.getElementById("question").value;
+    const replyBox = document.getElementById("reply");
+    replyBox.classList.remove("unknown")
     let message = "";
      if (hasWord(question, hobbywords)) {
         message = "音楽を聴くことです。"; 
@@ -35,7 +37,8 @@ function answer() {
     } else if (question.includes("好き")){
         message = "猫が好きです。";
     } else {
-        message = "その質問には、まだ答えられません。"
+        message = "その質問には、まだ答えられません。";
+        replyBox.classList.add("unknown");
     }
-    document.getElementById("reply").textContent = message;
+    replyBox.textContent = message;
 }

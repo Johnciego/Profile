@@ -72,7 +72,9 @@ footer{
     padding: 2px;
     font-size: 25px;
 }
-
+.unknown {
+    color:grey;
+}
 @media (max-width: 600px) {
     header{
         flex-direction: column;
