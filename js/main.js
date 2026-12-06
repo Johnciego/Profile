@@ -63,3 +63,13 @@ function answer() {
         addMessage(message, "bot");
     }
 }
+
+const weather = {
+    "daily": {
+    "time": ["2026-12-06","2026-12-07"],
+    "temperature_2m_max": [15.1, 17.6],
+    "temperature_2m_min": [9.8, 12.9]
+  }
+}
+
+console.log(weather.daily.temperature_2m_max[0]);
