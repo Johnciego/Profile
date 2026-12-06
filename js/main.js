@@ -26,11 +26,16 @@ function hasWord(question, words) {
     }
     return false;
 }
+function addMessage(text, who){
+    const bubble = document.createElement("p");
+    bubble.textContent = text;
+    bubble.className = "bubble " + who;
+    document.getElementById("log").appendChild(bubble);
+}
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
-    replyBox.classList.remove("unknown")
     let message = "";
+    let who = "bot";
      if (hasWord(question, hobbyWords)) {
         message = "音楽を聴くことです。"; 
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
@@ -42,7 +47,7 @@ function answer() {
         } else if (hasWord(question, subjectWords)){
         message = "数学とプログラミングが好きです" ;  
     } else if (hasWord(question, youtuberWords)){
-        message = "好きなYoutuberは ItsFunneh であす" ;  
+        message = "好きなYoutuberは ItsFunneh です" ;  
     } else if (hasWord(question, artistWords)){
         message = "好きな歌手はTaylor SwiftとLANYです" ;  
     } else if (hasWord(question, foodWords)) {
@@ -51,7 +56,12 @@ function answer() {
         message = "蒲郡です。";
     } else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown";
     }
-    replyBox.textContent = message;
+    addMessage(question, "user");
+    addMessage(message, who);
+    // const bubble = document.createElement("p");
+    // bubble.textContent = "シエゴ:" + message;
+    // bubble.classList.add("bubble");
+    // document.getElementById("log").appendChild(bubble);
 }

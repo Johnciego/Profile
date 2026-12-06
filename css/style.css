@@ -82,3 +82,18 @@ footer{
         gap: 8px;
     }
 }
+.bubble {
+    width: fit-content;
+    max-width: 70%;
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+}
+
+.bubble.user{
+    margin-left: auto;
+    background-color:#dbe8ff;
+}
+.bubble.bot{
+    background-color: #ffffff;
+}
