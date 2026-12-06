@@ -6,6 +6,19 @@ const youtuberWords = ["Youtuber","ユーチューバー","youtuber"]
 const favpetWords = ["動物","ペット","Pet"]
 const songWords = ["音楽","曲"]
 const subjectWords = ["授業","科目"]
+const favcolorWords = ["色","カラー","favorite color","好きな色"]
+
+const rules = [
+    { words: ["嫌いな食べ物","苦手な食べ物"], reply: "シーフードのアレルギーがあります。"},
+    { words: hobbyWords, reply: "音楽をきくことです。"},
+    { words: favpetWords, reply: "猫が好きです。"},
+    { words: songWords, reply: "好きな曲は All too Well (Taylor's Version) です。"},
+    { words: subjectWords, reply: "数学とプログラミングが好きです。" },
+    { words: youtuberWords, reply: "好きなYoutuberは ItsFunneh です。" },
+    { words: artistWords, reply: "好きな歌手はTaylor SwiftとLANYです。" },
+    { words: favcolorWords, reply: "好きな色は青です。" }
+
+];
 //create 5 questions of you own and pick 3 from the board
 // for (const word of hobbywords) {
 //     console.log(word);
@@ -32,36 +45,21 @@ function addMessage(text, who){
     bubble.className = "bubble " + who;
     document.getElementById("log").appendChild(bubble);
 }
+function findReply(question) {
+    for (const rule of rules){
+        if (hasWord(question, rule.words)){
+            return rule.reply;
+        }
+    }
+    return " ";
+}
 function answer() {
     const question = document.getElementById("question").value;
-    let message = "";
-    let who = "bot";
-     if (hasWord(question, hobbyWords)) {
-        message = "音楽を聴くことです。"; 
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
-        message = "シーフードのアレルギーがあります。";
-    } else if (hasWord(question, favpetWords)){
-        message = "猫が好きです";
-    } else if (hasWord(question, songWords)){
-        message = "好きな曲は All too Well (Taylor's Version) です";
-        } else if (hasWord(question, subjectWords)){
-        message = "数学とプログラミングが好きです" ;  
-    } else if (hasWord(question, youtuberWords)){
-        message = "好きなYoutuberは ItsFunneh です" ;  
-    } else if (hasWord(question, artistWords)){
-        message = "好きな歌手はTaylor SwiftとLANYです" ;  
-    } else if (hasWord(question, foodWords)) {
-        message = "とんかつです。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "蒲郡です。";
-    } else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown";
-    }
     addMessage(question, "user");
-    addMessage(message, who);
-    // const bubble = document.createElement("p");
-    // bubble.textContent = "シエゴ:" + message;
-    // bubble.classList.add("bubble");
-    // document.getElementById("log").appendChild(bubble);
+    const message = findReply(question);
+    if (message === " "){
+        addMessage("その質問には、まだこらえられません。","but unknown");
+    } else {
+        addMessage(message, "bot");
+    }
 }
