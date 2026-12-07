@@ -52,6 +52,20 @@ h1 {
     border-radius: 6px;
     border: 1px solid black;
 }
+#recommend{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.card {
+    width: 200px;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+}
+.card h3 {
+    margin: 0 0 8px 0;
+}
 table, th, td{
     border: 1px solid #333333;
 }

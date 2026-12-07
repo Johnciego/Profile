@@ -8,6 +8,29 @@ const songWords = ["音楽","曲"]
 const subjectWords = ["授業","科目"]
 const favcolorWords = ["色","カラー","favorite color","好きな色"]
 
+const favorites = [
+    { name: "Taylor Swift", comment: "一番好きな歌手です。"},
+    { name: "猫", comment: "飼ったことはないけど、猫を飼ってほしいです。"},
+    { name: "音楽", comment: "どんな気持ちがあっても心を落ち着かせるために音楽を聴きます。"}
+]
+
+const recommend = document.getElementById("recommend");
+
+for (const favorite of favorites){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const name = document.createElement("h3");
+    name.textContent = favorite.name;
+
+    const comment = document.createElement("p");
+    comment.textContent = favorite.comment;
+
+    card.appendChild(name);
+    card.appendChild(comment);
+
+    recommend.appendChild(card);
+}
 const rules = [
     { words: ["嫌いな食べ物","苦手な食べ物"], reply: "シーフードのアレルギーがあります。"},
     { words: hobbyWords, reply: "音楽をきくことです。"},
