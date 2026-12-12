@@ -96,3 +96,6 @@ const weather = {
 }
 
 console.log(weather.daily.temperature_2m_max[0]);
+
+document.getElementById("ask-button").addEventListener("click", answer);
+document.getElementById("greet-button").addEventListener("click", greet);
