@@ -39,7 +39,8 @@ const rules = [
     { words: subjectWords, reply: "数学とプログラミングが好きです。" },
     { words: youtuberWords, reply: "好きなYoutuberは ItsFunneh です。" },
     { words: artistWords, reply: "好きな歌手はTaylor SwiftとLANYです。" },
-    { words: favcolorWords, reply: "好きな色は青です。" }
+    { words: favcolorWords, reply: "好きな色は青です。" },
+    { words: hometownWords, reply: "蒲郡です。" }
 
 ];
 //create 5 questions of you own and pick 3 from the board
@@ -96,7 +97,7 @@ const weather = {
 }
 
 console.log(weather.daily.temperature_2m_max[0]);
-
+// let count = 0;
 function showLength(){
     const question = document.getElementById("question").value;
     document.getElementById("char-count").textContent = question.length + "文字";
@@ -106,6 +107,8 @@ function send(event) {
     answer();
     document.getElementById("question").value = "";
     showLength();
+    count = count + 1;
+    document.getElementById("send-count").textContent = "送った回数：" + count + "回";
 }
 
 document.getElementById("ask-form").addEventListener("submit", send);
