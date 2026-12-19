@@ -84,13 +84,13 @@
     <form class="content"method="get">
         <dl>
             <dt><label for="visitor-name">お名前</label></dt>
-            <dd><input type="text" id="visitor-name" name="visitor-name"></dd>
+            <dd><input type="text" id="visitor-name" name="visitor-name" required maxlength="10" required placeholder="ねこ太郎"></dd>
             <dt>一番良かったところ</dt>
             <dd>
                 <label><input type="radio" name="best" value="photo">写真</label>
                 <label><input type="radio" name="best" value="list">好きな歌手</label>
                 <label><input type="radio" name="best" value="table">予定の表</label>
-            </dd>
+            </dd>  
             <dt><label for="email">メールアドレス</label></dt>
             <dd><input type="text" id="email" name="email"></dd>
             <dt><label for="comment">感想</label></dt>
@@ -105,7 +105,7 @@
         <button id="greet-button">挨拶する</button>
         <p>質問を入れて、ボタンを押してください。</p>
         <form id="ask-form">
-            <input type="text" id="question" name="question">
+            <input type="text" id="question" name="question" required>
             <button id="ask-button">質問する</button>
         </form>
         <p id="input-error"></p>
