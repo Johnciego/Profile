@@ -128,6 +128,8 @@ function send(event) {
     event.preventDefault();
     const question = document.getElementById("question").value;
     if (question === ""){
+        document.getElementById("input-error").textContent = "質問を書いてから送信してください。";
+        document.getElementById("question").classList.add("error");
         return;
     }
     answer();
@@ -136,8 +138,13 @@ function send(event) {
     count = count + 1;
     document.getElementById("send-count").textContent = "送った回数：" + count + "回";
 }
+function clearError() {
+    document.getElementById("input-error").textContent ="";
+    document.getElementById("question").classList.remove("error");
+}
 
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
 document.getElementById("filter-word").addEventListener("input", showFavorite);
+document.getElementById("question").addEventListener("input", clearError);

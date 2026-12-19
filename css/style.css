@@ -117,3 +117,10 @@ footer{
     padding: 9px;
     border: 1px solid #cccccc;
 }
+#input-error {
+    color: #c0392b;
+}
+
+#question.error {
+    border: 2px solid #c0392b;
+}
