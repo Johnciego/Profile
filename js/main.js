@@ -15,22 +15,37 @@ const favorites = [
 ]
 
 const recommend = document.getElementById("recommend");
+//　打った言葉を受け取る
+//　一覧を空にする
+//　好きなものを１つずつ調べる
+//　言葉が名前か説明に入っているか確認する
+//　入っていたらカードを表示する
+function showFavorite(){
+    const word = document.getElementById("filter-word").value;
+    recommend.textContent = "";
+    
+    for (const favorite of favorites){
+        if (
+            favorite.name.includes(word) ||
+            favorite.comment.includes(word)
+        ){
+            const card = document.createElement("div");
+            card.className = "card";
 
-for (const favorite of favorites){
-    const card = document.createElement("div");
-    card.className = "card";
+            const name = document.createElement("h3");
+            name.textContent = favorite.name;
 
-    const name = document.createElement("h3");
-    name.textContent = favorite.name;
+            const comment = document.createElement("p");
+            comment.textContent = favorite.comment;
 
-    const comment = document.createElement("p");
-    comment.textContent = favorite.comment;
+            card.appendChild(name);
+            card.appendChild(comment);
 
-    card.appendChild(name);
-    card.appendChild(comment);
-
-    recommend.appendChild(card);
+            recommend.appendChild(card);
+        }
+    }
 }
+showFavorite();
 const rules = [
     { words: ["嫌いな食べ物","苦手な食べ物"], reply: "シーフードのアレルギーがあります。"},
     { words: hobbyWords, reply: "音楽をきくことです。"},
@@ -111,6 +126,10 @@ function clearLog(){
 }
 function send(event) {
     event.preventDefault();
+    const question = document.getElementById("question").value;
+    if (question === ""){
+        return;
+    }
     answer();
     document.getElementById("question").value = "";
     showLength();
@@ -121,3 +140,4 @@ function send(event) {
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
+document.getElementById("filter-word").addEventListener("input", showFavorite);
