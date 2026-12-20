@@ -94,9 +94,23 @@ function findReply(question) {
     }
     return " ";
 }
+
+function weatherReply(city, data) {
+    const max = data.daily.temperature_2m_max[1];
+    const min = data.daily.temperature_2m_min[1];
+    return "(仮データ) " + city + "の明日の最高気温は" + max + "度、最低気温" + min + "度です。";
+}
+
 function answer() {
     const question = document.getElementById("question").value;
     addMessage(question, "user");
+
+    if (question.includes("天気")) {
+        const city = document.getElementById("city").value;
+        addMessage(weatherReply(city, weather), "bot");
+        return;
+
+    }
     const message = findReply(question);
     if (message === " "){
         addMessage("その質問には、まだこらえられません。","but unknown");
@@ -104,12 +118,14 @@ function answer() {
         addMessage(message, "bot");
     }
 }
-
 const weather = {
     "daily": {
-    "time": ["2026-12-06","2026-12-07"],
-    "temperature_2m_max": [15.1, 17.6],
-    "temperature_2m_min": [9.8, 12.9]
+    "time": [
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "temperature_2m_max": [9.1, 11.8],
+    "temperature_2m_min": [4.3, 3.7]
   }
 }
 
@@ -170,3 +186,5 @@ document.getElementById("clear-button").addEventListener("click", clearLog);
 document.getElementById("filter-word").addEventListener("input", showFavorite);
 document.getElementById("question").addEventListener("input", clearError);
 document.getElementById("city").addEventListener("change", clearError);
+
+
