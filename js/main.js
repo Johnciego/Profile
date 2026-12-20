@@ -124,17 +124,33 @@ function clearLog(){
     count = 0;
     document.getElementById("send-count").textContent = "送った回数：" + count + "回";
 }
+
+// 門番：止めるなら知らせる文を、通してよいなら "" を返す
+// ① 質問が（空）なら、「質問を入れてから送ってください。」を返す
+// ② 質問に「（天気）」を含み、しかも町が（空）なら、「天気を聞くときは、町を選んでから送ってください。」を返す
+// ④ 質問が空白だけなら、「質問を入力してください。」を返す
+// ③ どれにも当たらなければ、（””）を返す
+function checkInput(question, city){
+    if (question === ""){
+        return "質問を入れてから送ってください。";
+    }
+    if (question.includes("天気")&& city === ""){
+        return "天気を聴くときは、町を選んでから送ってください。";
+    }
+    if (question.trim() === ""){
+        return "質問を入力してください。";
+    }
+    return "";
+}
+
 function send(event) {
     event.preventDefault();
     const question = document.getElementById("question").value;
-    if (question === ""){
-        document.getElementById("input-error").textContent = "質問を書いてから送信してください。";
-        document.getElementById("question").classList.add("error");
-        return;
-    }
     const city = document.getElementById("city").value;
-    if (question.includes("天気") && city === ""){
-        document.getElementById("input-error").textContent = "天気を聴くときは、町を選んでから送ってください。";
+    const error = checkInput(question, city);
+    if (error !== "") {
+        document.getElementById("input-error").textContent = error;
+        document.getElementById("question").classList.add("error");
         return;
     }
     answer();
