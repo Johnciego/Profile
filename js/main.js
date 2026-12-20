@@ -132,6 +132,11 @@ function send(event) {
         document.getElementById("question").classList.add("error");
         return;
     }
+    const city = document.getElementById("city").value;
+    if (question.includes("天気") && city === ""){
+        document.getElementById("input-error").textContent = "天気を聴くときは、町を選んでから送ってください。";
+        return;
+    }
     answer();
     document.getElementById("question").value = "";
     showLength();
@@ -148,3 +153,4 @@ document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
 document.getElementById("filter-word").addEventListener("input", showFavorite);
 document.getElementById("question").addEventListener("input", clearError);
+document.getElementById("city").addEventListener("change", clearError);
