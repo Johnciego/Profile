@@ -12,6 +12,11 @@
 // ② 仮のデータ（API の返事から、使う値だけを、外側の名前ごと写す）
 // ==================================================
 const data = {
+    results: [
+        {trackName: "Cruel Summer"},
+        {trackName: "Shake It Off"},
+        {trackName: "Blank Space"}
+    ]
     // ここに写す
 };
 
@@ -40,6 +45,14 @@ function showResult(keyword) {
     note.textContent = "（仮のデータ）「" + keyword + "」の結果";
     box.appendChild(note);
     // ここに、data から値を取り出し、部品を作って box に足すコードを書く
+    for (const song of data.results) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const title = document.createElement("h3")
+        title.textContent = song.trackName;
+        card.appendChild(title);
+        box.appendChild(card);
+    }
 }
 
 
