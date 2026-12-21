@@ -20,7 +20,7 @@ const recommend = document.getElementById("recommend");
 //　好きなものを１つずつ調べる
 //　言葉が名前か説明に入っているか確認する
 //　入っていたらカードを表示する
-function showFavorite(){
+function showFavorites(){
     const word = document.getElementById("filter-word").value;
     recommend.textContent = "";
     
@@ -45,7 +45,7 @@ function showFavorite(){
         }
     }
 }
-showFavorite();
+showFavorites();
 const rules = [
     { words: ["嫌いな食べ物","苦手な食べ物"], reply: "シーフードのアレルギーがあります。"},
     { words: hobbyWords, reply: "音楽をきくことです。"},
@@ -98,7 +98,7 @@ function findReply(question) {
 function weatherReply(city, data) {
     const max = data.daily.temperature_2m_max[1];
     const min = data.daily.temperature_2m_min[1];
-    return "(仮データ) " + city + "の明日の最高気温は" + max + "度、最低気温" + min + "度です。";
+    return "(仮データ) " + city + "の明日の最高気温は" + max + "度、最低気温は" + min + "度です。";
 }
 
 function answer() {
@@ -113,7 +113,7 @@ function answer() {
     }
     const message = findReply(question);
     if (message === " "){
-        addMessage("その質問には、まだこらえられません。","but unknown");
+        addMessage("その質問には、まだ答えらえられません。","but unknown");
     } else {
         addMessage(message, "bot");
     }
@@ -183,7 +183,7 @@ function clearError() {
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
-document.getElementById("filter-word").addEventListener("input", showFavorite);
+document.getElementById("filter-word").addEventListener("input", showFavorites);
 document.getElementById("question").addEventListener("input", clearError);
 document.getElementById("city").addEventListener("change", clearError);
 

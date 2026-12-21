@@ -1,0 +1,10 @@
+/* ここから下の2つは、動きに使う（消さない） */
+#input-error {
+    color: #c62828;
+}
+
+#keyword.error {
+    outline: 2px solid #c62828;
+}
+
+/* ここから下は、あなたの見た目（自由に書く） */
